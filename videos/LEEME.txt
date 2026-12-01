@@ -1,0 +1,2 @@
+Aqui van los 3 videos (720p, 30 fps) y sus anotaciones <video>_eventos.csv (cuadro,evento).
+Las anotaciones se hicieron con anotar.py viendo cuadro por cuadro.

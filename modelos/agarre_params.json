@@ -1,0 +1,14 @@
+{
+  "c_bajo": 0.02,
+  "c_alto": 0.35,
+  "a_cerrada": 0.35,
+  "a_abierta": 0.75,
+  "suav": 2,
+  "h_on": 0.7,
+  "h_off": 0.30000000000000004,
+  "min_dur": 14,
+  "ventana_ref": 12,
+  "suelta": "velocidad",
+  "v_suelta": 0.03,
+  "adelanto_agarre": 3
+}

@@ -1,0 +1,21 @@
+# entorno de Python
+.venv/
+__pycache__/
+*.pyc
+
+# el modelo de MediaPipe se descarga solo
+modelos/hand_landmarker.task
+modelos/*.descargando
+
+# cachés y salidas temporales de la evaluación
+resultados*/cache*/
+resultados_videos/*/lado_a_lado.mp4
+demo/
+prueba*/
+*.zip
+
+# archivos auxiliares de LaTeX
+reporte/*.aux
+reporte/*.log
+reporte/*.out
+reporte/*.pdf

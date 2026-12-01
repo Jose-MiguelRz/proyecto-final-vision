@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\caption{Objetivo 1 contra MediaPipe (DexYCB subject-01, secuencias de prueba).}
+\label{tab:obj1}
+\resizebox{\columnwidth}{!}{
+\begin{tabular}{lccc}
+\toprule
+Métrica & MediaPipe & Nuestro & Cambio \\
+\midrule
+Tasa de detección (\%) $\uparrow$ & 84.8 & 90.8 & +6.0 \\
+PCK@10\,px (\%) $\uparrow$ & 58.3 & 68.8 & +10.5 \\
+PCK@10\,px solo cuadros detectados (\%) & 68.7 & 75.8 & +7.0 \\
+Error medio (px) $\downarrow$ & 9.42 & 11.20 & +1.78 \\
+Temblor (px/cuadro$^2$) $\downarrow$ & 2.85 & 1.27 & -1.57 \\
+\bottomrule
+\end{tabular}}
+\end{table}

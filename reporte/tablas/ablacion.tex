@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering
+\caption{Ablación: el sistema completo y el sistema sin cada etapa (entre paréntesis, cambio respecto al completo).}
+\label{tab:ablacion}
+\resizebox{\columnwidth}{!}{
+\begin{tabular}{lcccc}
+\toprule
+Configuración & Det. (\%) & PCK@10 (\%) & Temblor & F1 (\%) \\
+\midrule
+MediaPipe sin cambios & 76.8 & 49.5 & 3.57 & 10.1 \\
+Sistema completo & 87.7 & 59.2 & 1.53 & 25.6 \\
+\midrule
+Sin corrección aprendida & 87.8 (+0.1) & 52.2 (-7.0) & 1.56 (+0.02) & 32.9 (+7.3) \\
+Sin filtros (bilateral/realce) & 89.1 (+1.4) & 59.2 (-0.0) & 1.65 (+0.12) & 25.6 (+0.0) \\
+Sin relleno con flujo óptico & 80.0 (-7.7) & 57.8 (-1.5) & 1.31 (-0.23) & 26.0 (+0.3) \\
+Sin gamma/CLAHE & 87.7 (+0.0) & 58.8 (-0.4) & 1.57 (+0.03) & 26.0 (+0.3) \\
+Sin Kalman+RTS & 87.7 (+0.0) & 59.0 (-0.2) & 5.40 (+3.86) & 26.0 (+0.3) \\
+Sin segmentación de piel & 87.6 (-0.1) & 59.2 (+0.0) & 1.39 (-0.14) & 51.3 (+25.7) \\
+Sin recorte ampliado (ROI) & 86.5 (-1.2) & 59.1 (-0.2) & 1.52 (-0.01) & 25.3 (-0.3) \\
+\bottomrule
+\end{tabular}}
+\end{table}

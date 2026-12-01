@@ -1,0 +1,81 @@
+{
+  "info": {
+    "videos": 60,
+    "sin_agarre_en_gt": 0,
+    "degradacion": "desenfoque",
+    "particion": "prueba",
+    "segundos": 104.3
+  },
+  "seguimiento": {
+    "mediapipe": {
+      "deteccion": 60.991379310344826,
+      "pck10": 29.089126071884692,
+      "pck10_detectados": 47.69383214612897,
+      "error_px": 46.51605022087712,
+      "temblor": 4.419215032175391,
+      "f1": 5.47945205479452,
+      "precision": 15.384615384615385,
+      "recall": 3.3333333333333335,
+      "tp": 2.0,
+      "fp": 11.0,
+      "fn": 58.0
+    },
+    "completo": {
+      "deteccion": 79.74137931034483,
+      "pck10": 36.30610290093049,
+      "pck10_detectados": 45.52981552981553,
+      "error_px": 49.54799732051299,
+      "temblor": 2.011378171268876,
+      "f1": 42.22222222222222,
+      "precision": 63.33333333333333,
+      "recall": 31.666666666666664,
+      "tp": 19.0,
+      "fp": 11.0,
+      "fn": 41.0
+    }
+  },
+  "agarre": {
+    "sencillo": {
+      "deteccion": NaN,
+      "pck10": NaN,
+      "pck10_detectados": NaN,
+      "error_px": NaN,
+      "temblor": NaN,
+      "f1": 6.896551724137932,
+      "precision": 11.11111111111111,
+      "recall": 5.0,
+      "tp": 3.0,
+      "fp": 24.0,
+      "fn": 57.0,
+      "dt_medio": 2.6666666666666665
+    },
+    "difuso": {
+      "deteccion": NaN,
+      "pck10": NaN,
+      "pck10_detectados": NaN,
+      "error_px": NaN,
+      "temblor": NaN,
+      "f1": 42.22222222222222,
+      "precision": 63.33333333333333,
+      "recall": 31.666666666666664,
+      "tp": 19.0,
+      "fp": 11.0,
+      "fn": 41.0,
+      "dt_medio": 2.5789473684210527
+    },
+    "svm": {
+      "deteccion": NaN,
+      "pck10": NaN,
+      "pck10_detectados": NaN,
+      "error_px": NaN,
+      "temblor": NaN,
+      "f1": 44.44444444444445,
+      "precision": 50.0,
+      "recall": 40.0,
+      "tp": 24.0,
+      "fp": 24.0,
+      "fn": 36.0,
+      "dt_medio": 3.0833333333333335
+    }
+  }
+}
