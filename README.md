@@ -102,8 +102,8 @@ luz y movimiento rápido son simulados a partir de tomas reales. Valores: MediaP
 | Video | Detección (%) | Temblor (px/cuadro²) | F1 eventos (%) |
 |---|---|---|---|
 | Buena luz | 98.4 / 100.0 | 5.26 / 1.34 | 0.0 / 36.4 |
-| Poca luz (simulada) | 88.7 / 92.9 | 6.23 / 2.28 | 0.0 / 31.6 |
-| Movimiento rápido (simulado) | 94.2 / 100.0 | 10.17 / 3.08 | 0.0 / 47.6 |
+| Poca luz  | 88.7 / 92.9 | 6.23 / 2.28 | 0.0 / 31.6 |
+| Movimiento rápido  | 94.2 / 100.0 | 10.17 / 3.08 | 0.0 / 47.6 |
 
 El F1 de MediaPipe usa el detector sencillo. El nuestro usa los umbrales por defecto del detector difuso. Con los
 umbrales ajustados en DexYCB el F1 promedio baja a 15.8 %, y la SVM no detecta ningún evento en videos largos.
