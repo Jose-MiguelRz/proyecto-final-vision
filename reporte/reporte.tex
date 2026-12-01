@@ -289,7 +289,8 @@ piel: con la imagen degradada el modelo de piel acepta menos píxeles y la seña
 
 Para el objetivo 2 (Tabla~\ref{tab:agarre}), el F1 de agarres en DexYCB es \FSencillo\,\% con el detector sencillo,
 \FDifuso\,\% con lógica difusa y \FSVM\,\% con la SVM. La SVM también fue la mejor en las secuencias de
-entrenamiento (61.3\,\% contra 37.9\,\% del difuso), así que en DexYCB es la que recomendamos. El difuso queda por
+entrenamiento (61.3\,\% contra 37.9\,\% del difuso), así que \texttt{correr.py} la usa sola en entradas de 150
+cuadros o menos, como los clips de DexYCB. El difuso queda por
 debajo del detector sencillo; la ablación de la piel explica buena parte de la diferencia. Entre los agarres que
 caen dentro de la tolerancia, el error de tiempo promedio es de menos de 3 cuadros con los tres detectores. La Fig.~\ref{fig:dt} muestra
 que muchos agarres se marcan 20 cuadros o más antes de tiempo: $C$ también sube cuando la mano entra al cuadro, como
@@ -320,8 +321,8 @@ porque no anotamos los puntos de la mano. Donde más cuadros se recuperan es con
 \VidRapidoDetMP\,\% a \VidRapidoDetNos\,\%) y con poca luz (de \VidOscuroDetMP\,\% a \VidOscuroDetNos\,\%).
 
 Para los eventos, los umbrales ajustados en DexYCB casi no sirven en estos videos (F1 promedio de \VidFEnt\,\%,
-última columna) y la SVM no detecta ningún evento. Por eso, en videos largos usamos los umbrales por defecto, que
-elegimos a mano durante el desarrollo; con ellos el F1 promedio es de \VidFNos\,\%. Como la regla de la suelta la
+última columna) y la SVM no detecta ningún evento. Por eso, en entradas de más de 150 cuadros \texttt{correr.py} usa el detector difuso con los
+umbrales por defecto, que elegimos a mano durante el desarrollo; con ellos el F1 promedio es de \VidFNos\,\%. Como la regla de la suelta la
 fijamos viendo estos mismos videos, esa cifra es algo optimista. La mayoría de los eventos que sí se detectan caen a
 dos cuadros o menos del real. Los errores son de dos tipos. Con buena luz y con movimiento rápido, algunos traslados
 se parten en dos: $C$ baja a media carga y aparece una suelta falsa seguida de un agarre falso. Pasa sobre todo con

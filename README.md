@@ -153,9 +153,10 @@ Escribe `puntos.csv` (`cuadro,x0,y0,...,x20,y20`, vacía si no hay mano), `event
 * `--solo-mediapipe` corre MediaPipe sin cambios.
 * `--sin-iluminacion`, `--sin-filtros`, `--sin-roi`, `--sin-piel`, `--sin-flujo`, `--sin-kalman`,
   `--sin-correccion` apagan una etapa.
-* `--agarre difuso|svm|sencillo` elige el detector de eventos (por defecto, lógica difusa).
-* `--params-agarre defecto|entrenados` elige los umbrales del detector difuso. Los de por defecto son para videos
-  largos con varios agarres; los entrenados son los de DexYCB.
+* `--agarre auto|difuso|svm|sencillo` elige el detector de eventos. Con `auto` (por defecto) usa la SVM con los
+  umbrales entrenados en DexYCB si la entrada tiene 150 cuadros o menos, como los clips de DexYCB, y la lógica difusa
+  con los umbrales por defecto en videos más largos.
+* `--params-agarre auto|defecto|entrenados` permite forzar los umbrales del detector.
 
 Video lado a lado (MediaPipe contra nuestro sistema):
 
