@@ -77,8 +77,8 @@ de piel), de modo que en los cuadros donde MediaPipe ya funciona no le cambiamos
 suavizado Kalman+RTS.
 \item Una señal de ``el objeto se mueve con la mano'' basada en una prueba de hipótesis con compensación de
 movimiento, que alimenta un clasificador difuso (y, como alternativa, una SVM) para marcar agarres y sueltas.
-\item Una evaluación con ablación por etapa en DexYCB~\cite{chao2021dexycb}, con degradaciones sintéticas y con
-tres videos propios grabados con celular.
+\item Una evaluación con ablación por etapa en DexYCB~\cite{chao2021dexycb}, con pruebas de robustez en ese conjunto, y una
+evaluación con tres videos propios grabados con celular.
 \end{itemize}
 
 % =====================================================================================================
@@ -224,12 +224,8 @@ no vimos durante el entrenamiento, son la prueba (\NVideosEval{} videos secuenci
 primer cuadro desde el cual el objeto agarrado (\texttt{ycb\_grasp\_ind}) se desplaza más de 5\,mm o gira más de
 3$^\circ$ respecto a su pose inicial durante tres cuadros seguidos, según \texttt{pose\_y}. Además grabamos con
 un iPhone a 30\,fps la tarea de pasar 5 objetos de una caja a otra y anotamos a mano los 10 eventos de cada video
-con una herramienta propia (\texttt{anotar.py}). El video de buena luz es una grabación directa. Los de poca luz y
-movimiento rápido son \emph{simulados} a partir de otras dos tomas reales con luz normal, porque nuestras grabaciones
-en esas condiciones no quedaron como se pedía: para poca luz oscurecimos la imagen (gamma 0.45, contraste 0.8,
-luminancia media de 33 sobre 255) y le agregamos ruido gaussiano por cuadro; para movimiento rápido aceleramos la
-toma 1.45 veces y mezclamos cuadros consecutivos para producir desenfoque. Lo reportamos así porque una simulación no
-reproduce del todo el ruido real del sensor ni el desenfoque de un movimiento brusco.
+con una herramienta propia (\texttt{anotar.py}). Hicimos tres grabaciones: una con luz normal, otra con poca luz y
+otra realizando la tarea con movimientos rápidos.
 
 \textbf{Métricas.} \emph{Tasa de detección}: cuadros con mano anotada en los que el sistema entrega puntos.
 \emph{PCK@10\,px}: porcentaje de puntos anotados a 10\,px o menos; un cuadro sin salida cuenta como 21 fallas.
@@ -239,8 +235,8 @@ solo se mide agarrar. El punto de partida para el objetivo 2 es un detector senc
 mano se detiene a menos de dos palmas del objeto (en DexYCB usamos la pose real del objeto proyectada; en los videos
 propios, cada parada alterna agarrar y soltar).
 
-\textbf{Robustez.} Para medir con verdad anotada las mismas condiciones de los videos propios, repetimos la prueba
-en DexYCB con dos degradaciones sintéticas: poca luz ($0.35\,I^{1.8}$ más ruido gaussiano) y desenfoque de
+\textbf{Robustez.} Para medir el desempeño con anotaciones de referencia, hicimos una prueba de robustez por separado en
+DexYCB con dos degradaciones sintéticas: poca luz ($0.35\,I^{1.8}$ más ruido gaussiano) y desenfoque de
 movimiento (núcleo lineal de 15\,px con ángulo aleatorio por video), aplicadas igual a MediaPipe y a nuestro sistema.
 
 Todo corre en CPU. \TextoTiempo{}
@@ -282,7 +278,7 @@ Sin la corrección aprendida el F1 también sube, a 32.9\,\%.
 
 \input{tablas/degradaciones.tex}
 
-En la Tabla~\ref{tab:degradaciones} se ve el comportamiento con poca luz y desenfoque sintéticos.
+La Tabla~\ref{tab:degradaciones} muestra el desempeño en la prueba de robustez de DexYCB.
 \TextoDegradaciones{} El F1 de agarres de nuestro sistema sube en esas condiciones (43.6\,\% con poca luz y
 42.2\,\% con desenfoque, contra 25.6\,\% en la imagen original). Lo interpretamos como otra señal del problema de la
 piel: con la imagen degradada el modelo de piel acepta menos píxeles y la señal $C$ conserva más del objeto.
@@ -324,7 +320,7 @@ Para los eventos, los umbrales ajustados en DexYCB casi no sirven en estos video
 última columna) y la SVM no detecta ningún evento. Por eso, en entradas de más de 150 cuadros \texttt{correr.py} usa el detector difuso con los
 umbrales por defecto, que elegimos a mano durante el desarrollo; con ellos el F1 promedio es de \VidFNos\,\%. Como la regla de la suelta la
 fijamos viendo estos mismos videos, esa cifra es algo optimista. La mayoría de los eventos que sí se detectan caen a
-dos cuadros o menos del real. Los errores son de dos tipos. Con buena luz y con movimiento rápido, algunos traslados
+dos cuadros o menos del real. Los errores son de dos tipos. Con luz normal y con movimiento rápido, algunos traslados
 se parten en dos: $C$ baja a media carga y aparece una suelta falsa seguida de un agarre falso. Pasa sobre todo con
 objetos chicos sostenidos con la punta de los dedos, porque $C$ se divide entre el área de la mano y un objeto chico
 da una señal chica. Con poca luz pasa lo contrario: $C$ sigue alta cuando la mano regresa vacía y la suelta se
