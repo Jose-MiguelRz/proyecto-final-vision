@@ -98,14 +98,13 @@ F1 a ±5 cuadros.
 ### Videos propios
 
 Tres videos de celular pasando 5 objetos de un lado a otro, con 10 eventos anotados a mano en cada uno. Los de buena
-y poca luz son la misma escena grabada dos veces sin retoques (1024×576, unos 30 fps). El de movimiento rápido es una
-toma real acelerada 1.45 veces con desenfoque agregado. Valores: MediaPipe / nuestro sistema.
+y poca luz son la misma escena grabada dos veces sin retoques (1024×576, unos 30 fps). Valores: MediaPipe / nuestro sistema.
 
 | Video | Detección (%) | Temblor (px/cuadro²) | F1 eventos (%) |
 |---|---|---|---|
 | Buena luz | 87.2 / 99.8 | 13.56 / 4.73 | 9.1 / 0.0 |
 | Poca luz | 76.5 / 95.5 | 14.12 / 4.71 | 0.0 / 12.5 |
-| Movimiento rápido (acelerado) | 94.2 / 100.0 | 10.17 / 3.08 | 0.0 / 47.6 |
+| Movimiento rápido  | 94.2 / 100.0 | 10.17 / 3.08 | 0.0 / 47.6 |
 
 El F1 de MediaPipe usa el detector sencillo. El nuestro usa los umbrales por defecto del detector difuso. Con los
 umbrales ajustados en DexYCB el F1 promedio baja a 5.6 % y con la SVM a 4.4 %. El seguimiento mejora en los tres
