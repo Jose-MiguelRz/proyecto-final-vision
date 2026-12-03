@@ -47,7 +47,8 @@ secuencias de prueba de DexYCB (subject-01) la tasa de detección pasa de \DetMP
 \PckMP\,\% a \PckNos\,\% y el temblor de \TemMP{} a \TemNos{} px/cuadro$^2$. En agarres, una SVM sobre las mismas
 señales llega a \FSVM\,\% de F1 contra \FSencillo\,\% de un detector sencillo; el clasificador difuso se queda en
 \FDifuso\,\%, y la ablación indica que la segmentación de piel le quita el objeto a la señal. En tres videos propios
-el seguimiento mejora igual, pero los umbrales ajustados en DexYCB no sirven para videos largos con varios agarres.
+el seguimiento también mejora (detección de \VidDetMP\,\% a \VidDetNos\,\%), pero los eventos no: el mejor F1
+promedio es de \VidFNos\,\% y los objetos delgados tomados con la punta de los dedos no se detectan.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -77,8 +78,8 @@ de piel), de modo que en los cuadros donde MediaPipe ya funciona no le cambiamos
 suavizado Kalman+RTS.
 \item Una señal de ``el objeto se mueve con la mano'' basada en una prueba de hipótesis con compensación de
 movimiento, que alimenta un clasificador difuso (y, como alternativa, una SVM) para marcar agarres y sueltas.
-\item Una evaluación con ablación por etapa en DexYCB~\cite{chao2021dexycb}, con pruebas de robustez en ese conjunto, y una
-evaluación con tres videos propios grabados con celular.
+\item Una evaluación con ablación por etapa en DexYCB~\cite{chao2021dexycb}, con degradaciones sintéticas y con
+tres videos propios grabados con celular.
 \end{itemize}
 
 % =====================================================================================================
@@ -223,9 +224,14 @@ y 30\,fps. Las secuencias pares se usan para entrenar la corrección, los umbral
 no vimos durante el entrenamiento, son la prueba (\NVideosEval{} videos secuencia-cámara). El agarre real es el
 primer cuadro desde el cual el objeto agarrado (\texttt{ycb\_grasp\_ind}) se desplaza más de 5\,mm o gira más de
 3$^\circ$ respecto a su pose inicial durante tres cuadros seguidos, según \texttt{pose\_y}. Además grabamos con
-un iPhone a 30\,fps la tarea de pasar 5 objetos de una caja a otra y anotamos a mano los 10 eventos de cada video
-con una herramienta propia (\texttt{anotar.py}). Hicimos tres grabaciones: una con luz normal, otra con poca luz y
-otra realizando la tarea con movimientos rápidos.
+celular la tarea de pasar 5 objetos de un lado a otro y anotamos a mano, cuadro por cuadro, los 10 eventos de cada
+video. Los videos de buena luz y de poca luz son la misma escena con los mismos 5 objetos (un plumón, unos lentes,
+un desarmador, una cinta y una caja), grabada dos veces sin ningún retoque: una con luz de día y otra con la luz del
+cuarto baja (luminancia media de 132 y de 63 sobre 255). Ambos son de 1024$\times$576 a unos 30\,fps y duran
+28\,s. El de movimiento rápido es otra escena a 1280$\times$720 y 30\,fps; lo obtuvimos acelerando 1.45 veces una
+toma real y mezclando cuadros consecutivos para producir desenfoque, porque la grabación a velocidad normal no quedó
+tan rápida como se pedía. Lo aclaramos porque un video acelerado no reproduce del todo el desenfoque de un
+movimiento brusco.
 
 \textbf{Métricas.} \emph{Tasa de detección}: cuadros con mano anotada en los que el sistema entrega puntos.
 \emph{PCK@10\,px}: porcentaje de puntos anotados a 10\,px o menos; un cuadro sin salida cuenta como 21 fallas.
@@ -235,8 +241,8 @@ solo se mide agarrar. El punto de partida para el objetivo 2 es un detector senc
 mano se detiene a menos de dos palmas del objeto (en DexYCB usamos la pose real del objeto proyectada; en los videos
 propios, cada parada alterna agarrar y soltar).
 
-\textbf{Robustez.} Para medir el desempeño con anotaciones de referencia, hicimos una prueba de robustez por separado en
-DexYCB con dos degradaciones sintéticas: poca luz ($0.35\,I^{1.8}$ más ruido gaussiano) y desenfoque de
+\textbf{Robustez.} Para medir con verdad anotada las mismas condiciones de los videos propios, repetimos la prueba
+en DexYCB con dos degradaciones sintéticas: poca luz ($0.35\,I^{1.8}$ más ruido gaussiano) y desenfoque de
 movimiento (núcleo lineal de 15\,px con ángulo aleatorio por video), aplicadas igual a MediaPipe y a nuestro sistema.
 
 Todo corre en CPU. \TextoTiempo{}
@@ -278,7 +284,7 @@ Sin la corrección aprendida el F1 también sube, a 32.9\,\%.
 
 \input{tablas/degradaciones.tex}
 
-La Tabla~\ref{tab:degradaciones} muestra el desempeño en la prueba de robustez de DexYCB.
+En la Tabla~\ref{tab:degradaciones} se ve el comportamiento con poca luz y desenfoque sintéticos.
 \TextoDegradaciones{} El F1 de agarres de nuestro sistema sube en esas condiciones (43.6\,\% con poca luz y
 42.2\,\% con desenfoque, contra 25.6\,\% en la imagen original). Lo interpretamos como otra señal del problema de la
 piel: con la imagen degradada el modelo de piel acepta menos píxeles y la señal $C$ conserva más del objeto.
@@ -313,20 +319,24 @@ de $\pm$5 cuadros.}
 
 En los videos propios (Tabla~\ref{tab:videos}) la detección promedio pasa de \VidDetMP\,\% a \VidDetNos\,\% y el
 temblor de \VidTemMP{} a \VidTemNos{} px/cuadro$^2$. Aquí la tasa de detección se calcula sobre todos los cuadros,
-porque no anotamos los puntos de la mano. Donde más cuadros se recuperan es con movimiento rápido (de
-\VidRapidoDetMP\,\% a \VidRapidoDetNos\,\%) y con poca luz (de \VidOscuroDetMP\,\% a \VidOscuroDetNos\,\%).
+porque no anotamos los puntos de la mano. Donde más cuadros se recuperan es con poca luz (de
+\VidOscuroDetMP\,\% a \VidOscuroDetNos\,\%) y con buena luz (de \VidBuenaDetMP\,\% a \VidBuenaDetNos\,\%): en esa
+escena los objetos suben hacia la cámara y tapan parte de la mano, y ahí es donde MediaPipe la pierde.
 
-Para los eventos, los umbrales ajustados en DexYCB casi no sirven en estos videos (F1 promedio de \VidFEnt\,\%,
-última columna) y la SVM no detecta ningún evento. Por eso, en entradas de más de 150 cuadros \texttt{correr.py} usa el detector difuso con los
-umbrales por defecto, que elegimos a mano durante el desarrollo; con ellos el F1 promedio es de \VidFNos\,\%. Como la regla de la suelta la
-fijamos viendo estos mismos videos, esa cifra es algo optimista. La mayoría de los eventos que sí se detectan caen a
-dos cuadros o menos del real. Los errores son de dos tipos. Con luz normal y con movimiento rápido, algunos traslados
-se parten en dos: $C$ baja a media carga y aparece una suelta falsa seguida de un agarre falso. Pasa sobre todo con
-objetos chicos sostenidos con la punta de los dedos, porque $C$ se divide entre el área de la mano y un objeto chico
-da una señal chica. Con poca luz pasa lo contrario: $C$ sigue alta cuando la mano regresa vacía y la suelta se
-pierde. El detector sencillo no acierta ningún evento a $\pm$5 cuadros, porque marca un evento en cada parada de la
-mano y esas paradas no caen en el cuadro exacto del agarre o de la suelta. Los videos lado a lado
-(\texttt{lado\_a\_lado/}) muestran los mismos casos.
+Los eventos salen mucho peor que el seguimiento. Los umbrales ajustados en DexYCB casi no disparan en estos videos
+(F1 promedio de \VidFEnt\,\%, última columna) y la SVM promedia \VidFSVM\,\%. Por eso, en entradas de más de 150
+cuadros \texttt{correr.py} usa el detector difuso con los umbrales por defecto, que elegimos a mano durante el
+desarrollo; con ellos el F1 promedio es de \VidFNos\,\%. Esa cifra hay que leerla con cuidado. La regla de la suelta
+la fijamos viendo el video rápido y dos tomas anteriores, así que su \VidRapidoF\,\% es optimista: ahí 4 de los 10
+eventos caen a dos cuadros o menos del real. Los videos de buena y poca luz el sistema no los había visto, y en
+ellos el F1 es de \VidBuenaF\,\% y \VidOscuroF\,\%. Los errores son de tres tipos. El plumón y los lentes, que se
+toman con la punta de los dedos, no se detectan nunca: $C$ se divide entre el área de la mano y un objeto delgado da
+una señal chica. El agarre del desarmador sale entre 37 y 47 cuadros tarde, cuando ya va en el aire, y los de la
+cinta y la caja caen entre 1 y 24 cuadros del real. Y cinco de las seis sueltas detectadas salen 20 cuadros o más
+antes de lo anotado, porque en esta escena la persona deja la mano sobre el objeto un segundo o más después de
+apoyarlo; $C$ baja cuando el objeto deja de moverse y no cuando la mano lo suelta. El detector sencillo acierta un solo evento en los tres videos, porque marca uno en cada
+parada de la mano y esas paradas no caen en el cuadro exacto del agarre o de la suelta. Los videos lado a lado
+(\texttt{lado\_a\_lado/}) muestran estos casos.
 
 % =====================================================================================================
 \section{Análisis de fallas y lo que no funcionó}
@@ -356,11 +366,13 @@ movimiento del fondo.
 correlación de fase se engancha al brazo. Usar Lucas-Kanade sobre esquinas lejos de la mano lo resolvió.
 \end{itemize}
 
-\textbf{Lo que no funcionó en la evaluación final.} Tres cosas. Excluir la piel de la señal $C$, que en DexYCB le
+\textbf{Lo que no funcionó en la evaluación final.} Cuatro cosas. Excluir la piel de la señal $C$, que en DexYCB le
 quita el objeto a la señal (Tabla~\ref{tab:ablacion}). Los umbrales ajustados en DexYCB, que en nuestros videos casi
 no detectan eventos, porque DexYCB son clips de 2.4\,s con un solo agarre y sin suelta, y la búsqueda en malla
-eligió umbrales altos y una duración mínima larga. Y la SVM, que en DexYCB es la mejor pero en los videos largos
-marca ``sosteniendo'' desde el primer cuadro.
+eligió umbrales altos y una duración mínima larga. La SVM, que en DexYCB es la mejor pero en los videos largos
+marca ``sosteniendo'' desde el primer cuadro. Y el detector de eventos en una escena nueva: los umbrales por defecto
+que elegimos viendo nuestras primeras tomas no generalizaron a la escena de buena y poca luz, con objetos más
+delgados y otra forma de soltarlos.
 
 \textbf{Fallas que quedan.} La Fig.~\ref{fig:ejemplos} muestra (a) un cuadro donde MediaPipe no encuentra la mano y
 nuestro sistema la recupera con 2.2\,px de error, y (b) nuestra peor falla: MediaPipe tampoco ve la mano y el
@@ -380,7 +392,7 @@ Las técnicas del curso encajan en lugares concretos: el recorte ampliado recupe
 temblor. En DexYCB la detección pasa de \DetMP\,\% a \DetNos\,\%, el PCK@10 de \PckMP\,\% a \PckNos\,\% y el temblor
 de \TemMP{} a \TemNos{} px/cuadro$^2$, y cada etapa del seguimiento aporta en al menos una métrica. Los eventos son la
 parte débil: la SVM llega a \FSVM\,\% de F1 en DexYCB, pero no transfiere a videos largos, y en nuestros videos el
-detector difuso con umbrales por defecto se queda en \VidFNos\,\%. Lo más útil que aprendimos es que la señal $C$
+detector difuso con umbrales por defecto se queda en \VidFNos\,\% y no ve los objetos delgados. Lo más útil que aprendimos es que la señal $C$
 pierde al objeto cuando el modelo de piel lo confunde con la mano. Lo siguiente que probaríamos es calcular $C$ sin
 excluir la piel y agregar un detector de objetos ligero para confirmar que hay algo entre los dedos, lo que también
 resolvería el problema de las sombras.

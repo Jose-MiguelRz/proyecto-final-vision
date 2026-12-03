@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering
+\caption{Videos propios: MediaPipe / nuestro sistema. F1 de agarres y sueltas a $\pm$5 cuadros; el de MediaPipe usa el detector sencillo. La última columna es nuestro detector con los umbrales ajustados en DexYCB.}
+\label{tab:videos}
+\resizebox{\columnwidth}{!}{
+\begin{tabular}{lcccc}
+\toprule
+Video & Detección (\%) & Temblor (px/c$^2$) & F1 (\%) & F1 DexYCB (\%) \\
+\midrule
+1 buena luz & 87.2 / 99.8 & 13.56 / 4.73 & 9.1 / 0.0 & 0.0 \\
+2 poca luz & 76.5 / 95.5 & 14.12 / 4.71 & 0.0 / 12.5 & 0.0 \\
+3 rapido & 94.2 / 100.0 & 10.17 / 3.08 & 0.0 / 47.6 & 16.7 \\
+\bottomrule
+\end{tabular}}
+\end{table}

@@ -1,2 +1,5 @@
-Aqui van los 3 videos (720p, 30 fps) y sus anotaciones <video>_eventos.csv (cuadro,evento).
-Las anotaciones se hicieron con anotar.py viendo cuadro por cuadro.
+Aqui van los 3 videos y sus anotaciones <video>_eventos.csv (cuadro,evento).
+1_buena_luz.mp4 y 2_poca_luz.mp4: 1024x576, ~30 fps, la misma escena con luz de dia y con la luz baja.
+3_rapido.mp4: 1280x720, 30 fps.
+Las anotaciones se hicieron viendo cuadro por cuadro. "agarrar" es el primer cuadro en que el objeto
+se levanta con la mano y "soltar" el ultimo cuadro en que la mano sigue tocando el objeto ya apoyado.

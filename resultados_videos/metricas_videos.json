@@ -1,103 +1,103 @@
 {
   "1_buena_luz": {
     "mediapipe": {
-      "deteccion": 98.39098954143202,
-      "temblor": 5.255940287451428,
-      "f1": 0.0,
-      "precision": 0.0,
-      "recall": 0.0,
-      "tp": 0,
-      "fp": 14,
-      "fn": 10,
-      "dt_medio": NaN
+      "deteccion": 87.1825876662636,
+      "temblor": 13.562696693718072,
+      "f1": 9.09090909090909,
+      "precision": 8.333333333333332,
+      "recall": 10.0,
+      "tp": 1,
+      "fp": 11,
+      "fn": 9,
+      "dt_medio": 5.0
     },
     "nuestro": {
-      "deteccion": 100.0,
-      "temblor": 1.3406340631566673,
-      "f1": 36.36363636363636,
-      "precision": 33.33333333333333,
-      "recall": 40.0,
-      "tp": 4,
-      "fp": 8,
-      "fn": 6,
-      "dt_medio": 1.25
-    },
-    "entrenados": {
-      "deteccion": 100.0,
-      "temblor": 1.3406340631566673,
-      "f1": 30.769230769230766,
-      "precision": 66.66666666666666,
-      "recall": 20.0,
-      "tp": 2,
-      "fp": 1,
-      "fn": 8,
-      "dt_medio": 4.5
-    },
-    "svm": {
-      "deteccion": 100.0,
-      "temblor": 1.3406340631566673,
+      "deteccion": 99.75816203143893,
+      "temblor": 4.733271336500376,
       "f1": 0.0,
       "precision": 0.0,
       "recall": 0.0,
       "tp": 0,
-      "fp": 1,
+      "fp": 6,
       "fn": 10,
       "dt_medio": NaN
     },
-    "cuadros": 1243,
-    "segundos": 48.60561800003052,
-    "ms_mediapipe": 12.2,
-    "ms_nuestro": 39.1
+    "entrenados": {
+      "deteccion": 99.75816203143893,
+      "temblor": 4.733271336500376,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "tp": 0,
+      "fp": 4,
+      "fn": 10,
+      "dt_medio": NaN
+    },
+    "svm": {
+      "deteccion": 99.75816203143893,
+      "temblor": 4.733271336500376,
+      "f1": 13.333333333333334,
+      "precision": 20.0,
+      "recall": 10.0,
+      "tp": 1,
+      "fp": 4,
+      "fn": 9,
+      "dt_medio": 3.0
+    },
+    "cuadros": 827,
+    "segundos": 35.992767333984375,
+    "ms_mediapipe": 12.8,
+    "ms_nuestro": 43.5
   },
   "2_poca_luz": {
     "mediapipe": {
-      "deteccion": 88.6558627264061,
-      "temblor": 6.2306989461590065,
+      "deteccion": 76.53890824622532,
+      "temblor": 14.122937056252901,
       "f1": 0.0,
       "precision": 0.0,
       "recall": 0.0,
       "tp": 0,
-      "fp": 13,
+      "fp": 8,
       "fn": 10,
       "dt_medio": NaN
     },
     "nuestro": {
-      "deteccion": 92.85033365109628,
-      "temblor": 2.276733537965428,
-      "f1": 31.57894736842105,
-      "precision": 33.33333333333333,
-      "recall": 30.0,
-      "tp": 3,
-      "fp": 6,
-      "fn": 7,
-      "dt_medio": 2.3333333333333335
+      "deteccion": 95.47038327526133,
+      "temblor": 4.711297922326231,
+      "f1": 12.5,
+      "precision": 16.666666666666664,
+      "recall": 10.0,
+      "tp": 1,
+      "fp": 5,
+      "fn": 9,
+      "dt_medio": 1.0
     },
     "entrenados": {
-      "deteccion": 92.85033365109628,
-      "temblor": 2.276733537965428,
+      "deteccion": 95.47038327526133,
+      "temblor": 4.711297922326231,
       "f1": 0.0,
       "precision": 0.0,
       "recall": 0.0,
       "tp": 0,
-      "fp": 5,
+      "fp": 2,
       "fn": 10,
       "dt_medio": NaN
     },
     "svm": {
-      "deteccion": 92.85033365109628,
-      "temblor": 2.276733537965428,
+      "deteccion": 95.47038327526133,
+      "temblor": 4.711297922326231,
       "f1": 0.0,
       "precision": 0.0,
       "recall": 0.0,
       "tp": 0,
-      "fp": 1,
+      "fp": 3,
       "fn": 10,
       "dt_medio": NaN
     },
-    "cuadros": 1049,
-    "segundos": 45.49995756149292,
-    "ms_mediapipe": 11.7,
-    "ms_nuestro": 43.4
+    "cuadros": 861,
+    "segundos": 49.70084619522095,
+    "ms_mediapipe": 14.4,
+    "ms_nuestro": 57.7
   },
   "3_rapido": {
     "mediapipe": {
@@ -145,8 +145,8 @@
       "dt_medio": NaN
     },
     "cuadros": 914,
-    "segundos": 35.51136040687561,
-    "ms_mediapipe": 11.2,
-    "ms_nuestro": 38.9
+    "segundos": 38.62409830093384,
+    "ms_mediapipe": 11.6,
+    "ms_nuestro": 42.3
   }
 }

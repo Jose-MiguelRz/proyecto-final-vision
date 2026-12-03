@@ -240,9 +240,9 @@ def texto_tiempo(iv):
     for c in "\\&%$#_{}":
         cpu = cpu.replace(c, " " if c == "\\" else "\\" + c)
     cpu = cpu.replace("(R)", "").replace("(TM)", "").replace("  ", " ").split(" with ")[0].strip()
-    return (f"En la computadora donde corrimos la evaluación ({cpu}, "
+    return (f"En una laptop ({cpu}, "
             f"{iv.get('nucleos', '?')} hilos) MediaPipe sin cambios tarda {iv['ms_mediapipe']:.0f}\\,ms por cuadro en "
-            f"nuestros videos de 1280$\\times$720 y el sistema completo {iv['ms_nuestro']:.0f}\\,ms, unos "
+            f"video de 1280$\\times$720 y el sistema completo {iv['ms_nuestro']:.0f}\\,ms, unos "
             f"{fps:.0f} cuadros por segundo, contando la lectura del video y el posproceso.")
 
 
