@@ -13,6 +13,7 @@ compara los eventos anotados a mano (blanco) con los detectados (verde: agarrar;
 * Reporte (formato IEEE, 6 páginas): [docs/reporte.pdf](docs/reporte.pdf)
 * Presentación: [docs/presentacion.pdf](docs/presentacion.pdf)
 * Videos lado a lado completos: [docs/lado_a_lado/](docs/lado_a_lado/)
+* Presentación en video: [docs/presentacionenvideo.mp4](docs/presentacionenvideo.mp4)
 
 ## Qué hace
 
